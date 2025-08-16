@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Metrics Estimation Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Instagram Metrics Estimation Tool</h1>
+            <p class="header__subtitle">Analyze and predict your Instagram performance with AI-powered insights</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="card">
+                    <div class="card__header">
+                        <h2>Input Metrics</h2>
+                        <div class="field-status">
+                            <span class="field-indicator" id="field-indicator">
+                                <span class="status-text">0/12 fields filled</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card__body">
+                        <form id="metrics-form" class="metrics-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="content-type">Content Type *</label>
+                                    <select class="form-control" id="content-type" name="contentType">
+                                        <option value="">Select type</option>
+                                        <option value="Single Image">Single Image</option>
+                                        <option value="Carousel">Carousel</option>
+                                        <option value="Reel">Reel</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="niche">Niche *</label>
+                                    <select class="form-control" id="niche" name="niche">
+                                        <option value="">Select niche</option>
+                                        <option value="education">Education</option>
+                                        <option value="lifestyle">Lifestyle</option>
+                                        <option value="business">Business</option>
+                                        <option value="fitness">Fitness</option>
+                                        <option value="food">Food</option>
+                                        <option value="travel">Travel</option>
+                                        <option value="fashion">Fashion</option>
+                                        <option value="tech">Tech</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="followers">Followers *</label>
+                                    <input type="number" class="form-control" id="followers" name="followers" placeholder="e.g. 25000" min="0" step="1">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="likes">Likes *</label>
+                                    <input type="number" class="form-control" id="likes" name="likes" placeholder="e.g. 5741" min="0" step="1">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="comments">Comments</label>
+                                    <input type="number" class="form-control" id="comments" name="comments" placeholder="e.g. 26" min="0" step="1">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="shares">Shares</label>
+                                    <input type="number" class="form-control" id="shares" name="shares" placeholder="e.g. 13629" min="0" step="1">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="reach">Reach</label>
+                                    <input type="number" class="form-control" id="reach" name="reach" placeholder="Optional" min="0" step="1">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="views">Views</label>
+                                    <input type="number" class="form-control" id="views" name="views" placeholder="Optional" min="0" step="1">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="goal">Goal</label>
+                                <select class="form-control" id="goal" name="goal">
+                                    <option value="">Select goal</option>
+                                    <option value="benchmarking">Benchmarking</option>
+                                    <option value="growth">Growth</option>
+                                    <option value="engagement">Engagement</option>
+                                    <option value="reach">Reach</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="post-topic">Post Topic</label>
+                                <input type="text" class="form-control" id="post-topic" name="postTopic" placeholder="e.g. Python data types explained">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="audience">Target Audience</label>
+                                <input type="text" class="form-control" id="audience" name="audience" placeholder="e.g. STEM students">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="tone">Tone</label>
+                                <select class="form-control" id="tone" name="tone">
+                                    <option value="">Select tone</option>
+                                    <option value="expert">Expert</option>
+                                    <option value="casual">Casual</option>
+                                    <option value="motivational">Motivational</option>
+                                    <option value="educational">Educational</option>
+                                    <option value="humorous">Humorous</option>
+                                </select>
+                            </div>
+                        </form>
+
+                        <!-- Main Action Buttons -->
+                        <div class="main-actions">
+                            <button type="button" class="btn btn--primary btn--full-width" id="calculate-manual-btn">
+                                Calculate Metrics
+                            </button>
+                        </div>
+
+                        <!-- AI Section -->
+                        <div class="api-section">
+                            <h3>🤖 AI-Powered Analysis</h3>
+                            <div class="form-group">
+                                <label class="form-label" for="api-key">Anthropic Claude API Key</label>
+                                <input type="password" class="form-control" id="api-key" placeholder="sk-ant-..." autocomplete="new-password">
+                                <small class="help-text">Enter your API key for AI-powered insights and caption generation</small>
+                            </div>
+                            <div class="ai-actions">
+                                <button type="button" class="btn btn--primary btn--full-width" id="generate-ai-btn">
+                                    <span class="btn-text">Generate with AI</span>
+                                    <span class="loading-spinner hidden" id="ai-loading">●</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizations Section -->
+            <div class="visualizations-section">
+                <div class="charts-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Engagement Breakdown</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 250px;">
+                                <canvas id="engagement-pie-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Metrics Comparison</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 250px;">
+                                <canvas id="metrics-bar-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Engagement Rate</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 250px;">
+                                <canvas id="engagement-gauge-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Saves Estimation Range</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 250px;">
+                                <canvas id="saves-range-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section">
+                <div class="results-container">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2>Analysis Results</h2>
+                            <div class="export-buttons">
+                                <button type="button" class="btn btn--sm btn--outline" id="copy-results-btn">Copy Results</button>
+                                <button type="button" class="btn btn--sm btn--outline" id="export-btn">Export</button>
+                            </div>
+                        </div>
+                        <div class="card__body">
+                            <div id="results-content">
+                                <div class="placeholder-state">
+                                    <h3>Ready to Analyze</h3>
+                                    <p>Fill in your metrics on the left and click "Calculate Metrics" to see detailed analysis and insights.</p>
+                                    <p><strong>Minimum required:</strong> Content Type, Niche, Followers, and Likes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message hidden" id="success-message">
+            <div class="success-content">
+                <span class="success-text"></span>
+                <button class="success-close" id="success-close">×</button>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message hidden" id="error-message">
+            <div class="error-content">
+                <span class="error-text"></span>
+                <button class="error-close" id="error-close">×</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
